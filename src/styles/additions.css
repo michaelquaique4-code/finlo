@@ -1,0 +1,116 @@
+/* Classes the modular app adds on top of the prototype's styles. Loaded last. */
+
+[hidden]{ display:none !important; }
+/* Sheets take focus as a whole when opened; the ring belongs on their controls, not their frame. */
+.bsh:focus{ outline:none; }
+
+/* --- Forms: inline errors, hints, invalid fields --- */
+.field-err{ min-height:0; font-size:12px; color:#FF9A8F; margin-top:6px; line-height:1.45; }
+.field-err:empty{ display:none; }
+.field-opt{ text-transform:none; letter-spacing:0; font-weight:400; opacity:.75; }
+.field-input[aria-invalid="true"]{ border-color:rgba(255,154,143,.75); }
+.nf-input[aria-invalid="true"],.split-inp[aria-invalid="true"],.req-amt-inp[aria-invalid="true"]{ border-color:rgba(217,79,64,.6); }
+.field-hint{ font-size:12px; color:var(--ink3); line-height:1.55; margin-top:-4px; }
+.field-hint:empty{ display:none; }
+.field-hint.bad,#lock-date.bad{ color:var(--red); }
+.nf-input:disabled{ opacity:.55; }
+.link-btn{ background:none; border:none; padding:0; font:inherit; color:var(--gold); cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+
+/* --- Send --- */
+.amt-hint{ font-size:12px; color:var(--ink3); margin-top:8px; min-height:18px; text-align:center; max-width:300px; line-height:1.5; }
+.amt-hint.bad{ color:var(--red); }
+.tx-st.tx-queued{ color:var(--gd); font-weight:600; }
+
+/* Amount, confirm and success are a focused flow: the tab bar steps aside (Back is in the header). */
+.phone:has(#scr-send.active:not([data-step="1"])) .bnav{ display:none; }
+
+/* --- Request: a real input, styled like the big amount --- */
+.req-amt-inp{
+  font-family:var(--font); font-size:52px; font-weight:700; color:var(--ink); letter-spacing:-.05em;
+  text-align:center; width:100%; max-width:280px; border:none; border-bottom:2px solid transparent;
+  background:transparent; outline:none; padding:2px 0;
+}
+.req-amt-inp::placeholder{ color:var(--surf2); }
+.req-amt-inp:focus{ border-bottom-color:rgba(36,77,60,.25); }
+.req-chip[aria-pressed="true"] .req-av{ box-shadow:0 0 0 2.5px var(--fm); }
+
+/* --- Lists drawn from state --- */
+.list-card{ background:var(--white); border-radius:16px; border:1px solid var(--bdr); overflow:hidden; }
+.list-card .txr{ margin:0; border-radius:0; padding:10px 14px; }
+.list-card.is-empty{ border:none; background:transparent; }
+.more-btn{
+  padding:10px 18px; border-radius:var(--rpill); border:1.5px solid var(--bdr); background:var(--white);
+  font-size:12px; font-weight:500; color:var(--ink2); cursor:pointer; font-family:var(--font); min-height:44px;
+}
+.inline-link{ background:none; border:none; padding:0; font:inherit; color:var(--fm); font-weight:600; cursor:pointer; position:relative; }
+.inline-link::after{ content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:max(100%,44px); height:44px; }
+
+/* --- Home --- */
+.bal-change.down{ background:rgba(217,79,64,.18); color:#FF9A8F; }
+.spend-fill.over,.budget-fill.over{ background:linear-gradient(90deg,#C0392B,var(--red)); }
+.fcard.fc-main.frozen{ filter:grayscale(.6) brightness(.85); }
+.sk-wrap{ padding:18px; }
+
+/* --- Savings --- */
+.goal-auto.paused{ background:rgba(217,79,64,.08); color:var(--red); }
+.goal-status{ font-size:12px; color:var(--ink2); background:var(--surf); border-radius:12px; padding:10px 12px; margin-top:14px; line-height:1.55; text-align:left; }
+.lock-live{ background:var(--white); border:1px solid var(--bdr); border-radius:18px; padding:16px; margin-bottom:12px; }
+.lock-live-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+.lock-live-amt{ font-size:18px; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
+.lock-live-rate{ font-size:11px; font-weight:600; color:var(--fm); background:rgba(36,77,60,.07); padding:3px 9px; border-radius:var(--rpill); }
+.lock-live-meta{ display:flex; justify-content:space-between; font-size:11px; color:var(--ink3); margin-top:8px; }
+.lock-live-int{ color:var(--grn); font-weight:600; }
+#sv-panel-locked .lock-card:last-of-type{ margin-bottom:14px; }
+
+/* --- Insights --- */
+/* Bars sit in their own track, so a 100% bar can never overlap the day label. */
+.w-track{ flex:1; width:100%; display:flex; align-items:flex-end; min-height:0; }
+.w-track .w-bar{ transition:height .5s var(--ease); }
+.leg-empty{ font-size:11px; color:rgba(245,240,232,.4); max-width:150px; line-height:1.6; }
+.merchant-card{ background:var(--white); border-radius:16px; padding:16px; border:1px solid var(--bdr); display:flex; align-items:center; gap:14px; }
+.merchant-ico{ width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.merchant-name{ font-size:14px; font-weight:600; color:var(--ink); }
+.merchant-meta{ font-size:11px; color:var(--ink3); margin-top:2px; }
+#cat-tx-list .list-card{ border:none; background:transparent; }
+#cat-tx-list .txr{ padding:10px 0; }
+
+/* --- Forex --- */
+.fx-result.bad{ font-size:18px; color:#FF9A8F; }
+.fx-badge.dn{ background:rgba(217,79,64,.16); color:#FF9A8F; }
+.cur-card.on{ border-color:var(--fm); box-shadow:0 0 0 1.5px var(--fm) inset; }
+
+/* --- Card --- */
+.card-status{ font-size:12px; color:var(--ink2); margin:10px auto 0; max-width:300px; line-height:1.5; }
+.card-status.bad{ color:var(--red); }
+.card-act[aria-disabled="true"]{ opacity:.45; cursor:not-allowed; }
+.sl-fill{ transition:width .6s var(--ease); }
+
+/* --- Split --- */
+.split-who{ font-size:13px; font-weight:600; color:var(--ink); flex:1; }
+.split-you{ display:inline-block; border-color:transparent; background:transparent; }
+
+/* --- Disabled controls --- */
+button:disabled,.sh-act[aria-disabled="true"]{ opacity:.45; cursor:not-allowed; }
+.hact:disabled{ opacity:.35; }
+
+/* --- Real phones: the app fills the screen, no frame, no fake status bar --- */
+@media (max-width:500px){
+  body{ padding:0; gap:0; background:var(--fd); min-height:100dvh; justify-content:flex-start; }
+  .stage-lbl,.stage-tabs{ display:none; }
+  .phone{
+    width:100vw; height:100dvh; border-radius:0; border:none; box-shadow:none;
+  }
+  .island{ display:none; }
+  .sbar{ height:env(safe-area-inset-top,0px); padding:0; overflow:hidden; }
+  .sbar > *{ display:none; }
+  .statusbar-app{ top:env(safe-area-inset-top,0px); }
+  .bnav{ height:auto; padding-bottom:max(10px,env(safe-area-inset-bottom)); }
+  .toast,.undobar{ bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
+  .bsh{ padding-bottom:max(10px,env(safe-area-inset-bottom)); }
+}
+@media (max-height:760px){
+  .amt-area{ padding:12px 20px; }
+  .amt-val{ font-size:48px; min-height:58px; }
+  .nk{ height:54px; }
+  .q-amts{ margin-top:10px; }
+}

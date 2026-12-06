@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#244D3C">
+<meta name="description" content="Finlo: send, save and pay bills in GHS.">
+<title>Finlo</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+</head>
+<body>
+<p class="stage-lbl">Finlo · prototype stage · jump to any screen</p>
+<div class="stage-tabs" role="group" aria-label="Jump to screen">
+<button class="stab" data-action="go" data-arg="onboard">Onboarding</button>
+<button class="stab" data-action="go" data-arg="auth">Auth</button>
+<button class="stab" data-action="go" data-arg="pin">PIN</button>
+<button class="stab" data-action="go" data-arg="welcome">Welcome</button>
+<button class="stab" data-action="go" data-arg="home">Home</button>
+<button class="stab" data-action="go" data-arg="send">Send</button>
+<button class="stab" data-action="go" data-arg="save">Save</button>
+<button class="stab" data-action="go" data-arg="insights">Insights</button>
+<button class="stab" data-action="go" data-arg="bills">Bills</button>
+<button class="stab" data-action="go" data-arg="forex">Forex</button>
+<button class="stab" data-action="go" data-arg="card">Card</button>
+<button class="stab" data-action="go" data-arg="request">Request</button>
+<button class="stab" data-action="go" data-arg="notif">Notifs</button>
+<button class="stab" data-action="go" data-arg="txhistory">History</button>
+<button class="stab" data-action="go" data-arg="profile">Profile</button>
+</div>
+
+<div class="phone" id="phone">
+<div class="island" aria-hidden="true"><div class="island-cam"></div><div class="island-dot"></div></div>
+<div class="sbar" id="sbar">
+<span id="sbar-time">9:41</span>
+<div class="sbar-r">
+<svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><rect x="0" y="3.5" width="2.5" height="7.5" rx="1" opacity=".3"/><rect x="4" y="2" width="2.5" height="9" rx="1" opacity=".5"/><rect x="8" y=".5" width="2.5" height="10.5" rx="1" opacity=".75"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg>
+<svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor" aria-hidden="true"><path d="M7.5 1.8C10.2 1.8 12.6 2.9 14.2 4.7L12.8 6.1C11.6 4.7 9.7 3.8 7.5 3.8S3.4 4.7 2.2 6.1L.8 4.7C2.4 2.9 4.8 1.8 7.5 1.8z" opacity=".32"/><path d="M7.5 5C9.2 5 10.7 5.7 11.8 6.8L10.4 8.2C9.7 7.5 8.7 7 7.5 7S5.3 7.5 4.6 8.2L3.2 6.8C4.3 5.7 5.8 5 7.5 5z" opacity=".68"/><circle cx="7.5" cy="10" r="1.5"/></svg>
+<span style="font-size:12px;font-weight:600">84%</span>
+</div>
+</div>
+<div class="view" id="view">
+
+<!-- ONBOARDING -->
+<section class="scr" id="scr-onboard" aria-label="Onboarding">
+<div class="ob-slides">
+<div class="ob-slide active" id="osl0"><div class="ob-illus">💸</div><p class="ob-tag">Welcome to Finlo</p><h1 class="ob-h">Money that <em>flows</em><br>with your life</h1><p class="ob-p">Send, save, and grow your money without the friction. Built for Africa, built for real life.</p></div>
+<div class="ob-slide" id="osl1"><div class="ob-illus">⚡</div><p class="ob-tag">Instant transfers</p><h1 class="ob-h">3 seconds.<br><em>Every time.</em></h1><p class="ob-p">Send to any MoMo number, bank, or Finlo user instantly. Zero fees, zero delays.</p></div>
+<div class="ob-slide" id="osl2"><div class="ob-illus">🎯</div><p class="ob-tag">Smart savings</p><h1 class="ob-h">Set a goal.<br><em>Hit it automatically.</em></h1><p class="ob-p">Tell Finlo what you're saving for. Auto-save handles the rest, perfectly, every time.</p></div>
+</div>
+<div class="ob-foot">
+<div class="ob-dots"><div class="od a" id="od0"></div><div class="od" id="od1"></div><div class="od" id="od2"></div></div>
+<button class="btn-gold-full" id="ob-btn" data-action="ob-next">Get started</button>
+<button class="btn-ghost-dk" data-action="go-sign-in">I already have an account</button>
+</div>
+</section>
+
+<!-- AUTH -->
+<section class="scr" id="scr-auth" aria-label="Create account or sign in">
+<div class="auth-wrap">
+<div class="auth-logo">Fin<span>lo</span></div>
+<div class="auth-tabs" role="tablist">
+<button class="atab on" id="atab-cr" role="tab" aria-selected="true" aria-controls="ap-cr" data-action="set-auth-tab" data-arg="cr">Create account</button>
+<button class="atab" id="atab-si" role="tab" aria-selected="false" aria-controls="ap-si" data-action="set-auth-tab" data-arg="si">Sign in</button>
+</div>
+<form id="auth-form" novalidate>
+<div class="auth-panel show" id="ap-cr" role="tabpanel" aria-labelledby="atab-cr">
+<div class="field"><label class="field-label" for="fn">Full name</label><input class="field-input" id="fn" type="text" placeholder="Kwame Asante" autocomplete="name" aria-describedby="fn-err"><p class="field-err" id="fn-err"></p></div>
+<div class="field"><label class="field-label" for="fp">Phone number</label><input class="field-input" id="fp" type="tel" placeholder="024 000 0000" autocomplete="tel" inputmode="tel" aria-describedby="fp-err"><p class="field-err" id="fp-err"></p></div>
+<div class="field"><label class="field-label" for="fe">Email address <span class="field-opt">(optional)</span></label><input class="field-input" id="fe" type="email" placeholder="kwame@email.com" autocomplete="email" aria-describedby="fe-err"><p class="field-err" id="fe-err"></p></div>
+</div>
+<div class="auth-panel" id="ap-si" role="tabpanel" aria-labelledby="atab-si">
+<div class="field"><label class="field-label" for="sp">Phone number</label><input class="field-input" id="sp" type="tel" placeholder="024 000 0000" autocomplete="tel" inputmode="tel" aria-describedby="sp-err"><p class="field-err" id="sp-err"></p></div>
+</div>
+<div class="auth-cta">
+<button class="btn-pdk" type="submit" id="auth-submit">Create account</button>
+<button class="btn-odk" type="button" data-action="go" data-arg="onboard">← Back</button>
+</div>
+</form>
+<p class="auth-terms">By continuing you agree to Finlo's <button type="button" class="link-btn" data-action="toast" data-arg="Terms of Service">Terms</button> and <button type="button" class="link-btn" data-action="toast" data-arg="Privacy Policy">Privacy Policy</button>.</p>
+</div>
+</section>
+
+<!-- PIN -->
+<section class="scr" id="scr-pin" aria-label="Create PIN" style="background:var(--forest)">
+<div class="pin-topbar">
+<button class="pin-back" data-action="pin-back">← Back</button>
+<span class="pin-mode" id="pin-mode">Create PIN</span>
+<span style="width:48px"></span>
+</div>
+<div class="pin-wrap">
+<div class="pin-ico">🔐</div>
+<h2 class="pin-title" id="pin-title">Create your PIN</h2>
+<p class="pin-sub" id="pin-sub">This PIN authorises every transaction</p>
+<div class="pin-dots" id="pindots" role="status" aria-live="polite" aria-label="0 of 4 digits entered"><div class="pd" id="pd0"></div><div class="pd" id="pd1"></div><div class="pd" id="pd2"></div><div class="pd" id="pd3"></div></div>
+<div class="pin-pad" role="group" aria-label="PIN keypad">
+<button class="pk" data-action="p-key" data-arg="1">1</button><button class="pk" data-action="p-key" data-arg="2">2</button><button class="pk" data-action="p-key" data-arg="3">3</button>
+<button class="pk" data-action="p-key" data-arg="4">4</button><button class="pk" data-action="p-key" data-arg="5">5</button><button class="pk" data-action="p-key" data-arg="6">6</button>
+<button class="pk" data-action="p-key" data-arg="7">7</button><button class="pk" data-action="p-key" data-arg="8">8</button><button class="pk" data-action="p-key" data-arg="9">9</button>
+<button class="pk" data-action="toast" data-arg="Face ID enabled ✓" aria-label="Use Face ID">👁️</button>
+<button class="pk" data-action="p-key" data-arg="0">0</button>
+<button class="pk" data-action="p-del" aria-label="Delete last digit">⌫</button>
+</div>
+<button class="pin-forgot" data-action="toast" data-arg="Reset link sent to your email">Forgot PIN?</button>
+</div>
+</section>
+
+<!-- WELCOME -->
+<section class="scr" id="scr-welcome" aria-label="Account created">
+<div class="wlc-wrap">
+<div class="wlc-ring">✓</div>
+<h1 class="wlc-title">You're in,<br><span class="wlc-name" id="wlc-name">Kwame!</span></h1>
+<p class="wlc-body">Your Finlo account is live. Send money, set savings goals, and track every GHS, starting now.</p>
+<button class="btn-gold-full" data-action="enter-app">Open Finlo →</button>
+</div>
+</section>
+
+<!-- HOME -->
+<section class="scr" id="scr-home" aria-label="Home">
+<div class="h-hero">
+<div class="h-topbar">
+<div class="h-user"><div class="av-sm" id="h-av" aria-hidden="true">KA</div><div><div class="u-hi" id="h-greet">Good morning,</div><div class="u-nm" id="h-name">Kwame A.</div></div></div>
+<div class="h-acts">
+<button class="icobtn" id="notif-btn" data-action="go" data-arg="notif" aria-label="Notifications"><svg width="18" height="18" fill="none" stroke="rgba(245,240,232,.82)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="nbadge" id="nbadge"></div></button>
+<button class="icobtn" data-action="go" data-arg="forex" aria-label="Forex and send abroad" style="background:rgba(245,240,232,.07)"><svg width="16" height="16" fill="none" stroke="rgba(245,240,232,.62)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+</div>
+</div>
+<div class="bal-block">
+<div class="bal-lbl">Total balance</div>
+<div class="bal-amt"><span class="bal-cur">GHS</span><span id="f-bal">4,820</span><span class="bal-dec" id="f-bal-dec">.00</span></div>
+<div style="display:flex;justify-content:center"><div class="bal-change" id="f-balchange">▲ +GHS 340 this week</div></div>
+</div>
+<div class="qa-grid" role="group" aria-label="Quick actions">
+<button class="qa" data-action="go-to-send" aria-label="Send money"><div class="qa-c"><svg width="20" height="20" fill="none" stroke="rgba(245,240,232,.9)" stroke-width="1.8" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><span class="qa-l">Send</span></button>
+<button class="qa" data-action="open-sheet" data-arg="addmoney" aria-label="Add money"><div class="qa-c"><svg width="20" height="20" fill="none" stroke="rgba(245,240,232,.9)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><span class="qa-l">Add</span></button>
+<button class="qa" data-action="nav-to" data-arg="save" aria-label="Savings"><div class="qa-c"><svg width="20" height="20" fill="none" stroke="rgba(245,240,232,.9)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20A10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg></div><span class="qa-l">Save</span></button>
+<button class="qa" data-action="go" data-arg="bills" aria-label="Pay bills"><div class="qa-c"><svg width="20" height="20" fill="none" stroke="rgba(245,240,232,.9)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><span class="qa-l">Bills</span></button>
+<button class="qa" data-action="open-sheet" data-arg="more" aria-label="More options"><div class="qa-c"><svg width="20" height="20" fill="none" stroke="rgba(245,240,232,.9)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></div><span class="qa-l">More</span></button>
+</div>
+</div>
+<div class="scroll">
+<div class="spend-strip" id="spend-strip" data-action="nav-to" data-arg="insights" role="button" tabindex="0" aria-label="Spending in the last 30 days">
+<span style="font-size:22px">📊</span>
+<div style="flex:1">
+<div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:11px;color:var(--ink3)">Spending · last 30 days</span></div>
+<div class="spend-track"><div class="spend-fill" id="spend-fill"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:5px"><span style="font-size:12px;font-weight:600;color:var(--fm)" id="f-spend-used">GHS 680 used</span><span style="font-size:12px;color:var(--ink3)" id="f-spend-budget">GHS 1,000 budget</span></div>
+</div>
+</div>
+<div class="sec" style="margin-top:20px">
+<div class="sec-hdr"><span class="sec-title">My cards</span><button class="sec-link" data-action="go" data-arg="card">Manage</button></div>
+<div class="cr-row">
+<div class="fcard fc-main" id="fc-main" data-action="go" data-arg="card" tabindex="0" role="button" aria-label="Finlo main card"><div class="fc-label">FINLO MAIN</div><div><div class="fc-bal" id="f-card-main">GHS 4,820</div><div class="fc-num" id="f-card-num">•••• •••• •••• 4821</div></div><div class="fc-glow"></div></div>
+<div class="fcard fc-usd" id="fc-usd" data-action="go" data-arg="forex" tabindex="0" role="button" aria-label="USD wallet"><div class="fc-label" style="color:rgba(180,160,255,.52)">USD WALLET</div><div><div class="fc-bal" style="font-size:17px" id="f-card-usd">$120.50</div><div class="fc-num">Forex account</div></div></div>
+<div class="fcard fc-add" data-action="open-sheet" data-arg="addmoney" tabindex="0" role="button" aria-label="Add money or a card" style="flex-direction:column"><svg width="22" height="22" fill="none" stroke="var(--ink3)" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="fc-add-lbl">Add card</span></div>
+</div>
+</div>
+<div class="sec" style="margin-top:4px">
+<div class="sec-hdr"><span class="sec-title">Quick send</span><button class="sec-link" data-action="go-to-send">All contacts</button></div>
+<div class="qs-row" id="qs-row" role="group" aria-label="Quick send"></div>
+</div>
+<div class="sec" style="margin-top:14px">
+<div class="sec-hdr"><span class="sec-title">Recent activity</span><button class="sec-link" data-action="go" data-arg="txhistory">See all</button></div>
+<div id="home-tx"></div>
+<div style="display:flex;justify-content:center;padding:16px 0 6px"><button style="padding:9px 18px;border-radius:var(--rpill);border:1.5px solid var(--bdr);background:var(--white);font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;font-family:var(--font)" data-action="go" data-arg="txhistory">View all transactions</button></div>
+</div>
+<div style="height:24px"></div>
+</div>
+</section>
+
+<!-- SEND -->
+<section class="scr" id="scr-send" aria-label="Send money">
+<div class="shdr">
+<button class="bk" data-action="send-back" aria-label="Back"><svg width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+<span class="htitle" id="send-hdr">Send money</span>
+<button class="hact" data-action="go" data-arg="request">Request</button>
+</div>
+<div class="send-flow">
+<div class="send-step active" id="step-1">
+<div class="search-bar-wrap"><div class="search-bar"><svg width="16" height="16" fill="none" stroke="var(--ink3)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="search-inp" type="search" placeholder="Name, phone or @handle" id="contact-search" data-input="filter-contacts" aria-label="Search contacts" autocomplete="off"></div></div>
+<div class="chips-row" id="send-chips" role="group" aria-label="Favourite contacts"></div>
+<div class="scroll"><div style="padding:6px 18px 80px" id="contacts-list">
+<div class="tx-date" style="margin-top:8px">All contacts</div>
+<div id="contacts-rows"></div>
+<div id="no-contacts" class="empty" style="display:none"><div class="empty-ico">🔍</div><div class="empty-title">No match</div><div class="empty-body">No saved contact matches that. You can still send to any MoMo number or bank account directly.</div><div class="empty-acts"><button class="empty-btn" data-action="send-to-new">Send to a new number</button><button class="empty-btn ghost" data-action="clear-contact-search">Clear search</button></div></div>
+</div></div>
+</div>
+<div class="send-step" id="step-2">
+<div class="ams">
+<div class="sel-bar">
+<div class="sel-av" id="sel-av" style="background:rgba(61,170,120,.12);color:#3DAA78">AB</div>
+<div><div class="sel-name" id="sel-name">Abena Boateng</div><div class="sel-handle" id="sel-handle">@abena.b</div></div>
+<button class="chg-btn" data-action="go-step" data-arg="1">Change</button>
+</div>
+<div class="amt-area">
+<div class="amt-pfx">GHS</div>
+<div class="amt-val" id="amt-val" role="status" aria-live="polite">0</div>
+<div class="amt-hint" id="amt-hint"></div>
+<div class="amt-note-row"><svg width="13" height="13" fill="none" stroke="var(--ink3)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><input class="note-inp" id="note-inp" type="text" placeholder="Add a note (optional)" maxlength="40" aria-label="Note"></div>
+<div class="q-amts"><button class="q-amt" data-action="set-amt" data-arg="50">GHS 50</button><button class="q-amt" data-action="set-amt" data-arg="100">GHS 100</button><button class="q-amt" data-action="set-amt" data-arg="200">GHS 200</button><button class="q-amt" data-action="set-amt" data-arg="500">GHS 500</button></div>
+</div>
+<div class="numpad" role="group" aria-label="Number pad">
+<button class="nk" data-action="num-key" data-arg="1">1</button><button class="nk" data-action="num-key" data-arg="2">2</button><button class="nk" data-action="num-key" data-arg="3">3</button>
+<button class="nk" data-action="num-key" data-arg="4">4</button><button class="nk" data-action="num-key" data-arg="5">5</button><button class="nk" data-action="num-key" data-arg="6">6</button>
+<button class="nk" data-action="num-key" data-arg="7">7</button><button class="nk" data-action="num-key" data-arg="8">8</button><button class="nk" data-action="num-key" data-arg="9">9</button>
+<button class="nk spec" data-action="num-key" data-arg="." aria-label="Decimal point">.</button><button class="nk" data-action="num-key" data-arg="0">0</button>
+<button class="nk go" data-action="go-confirm">Review</button>
+</div>
+</div>
+</div>
+<div class="send-step" id="step-3" style="background:var(--surf)">
+
+<div class="scroll">
+<div class="conf-card">
+<div class="conf-av" id="conf-av" style="background:rgba(61,170,120,.12);color:#3DAA78">AB</div>
+<div class="conf-name" id="conf-name">Abena Boateng</div>
+<div class="conf-handle" id="conf-handle">@abena.b</div>
+<div class="conf-amount" id="conf-amount">GHS 0</div>
+<div class="conf-rows">
+<div class="c-row"><span class="c-key">Transfer fee</span><span class="c-val" style="color:var(--grn)">Free ✓</span></div>
+<div class="c-row"><span class="c-key">Total deducted</span><span class="c-val" id="conf-total">GHS 0</span></div>
+<div class="c-row"><span class="c-key">Note</span><span class="c-val" id="conf-note" style="font-style:italic;font-size:11px">None</span></div>
+<div class="c-row"><span class="c-key">Arrives</span><span class="c-val" style="color:var(--fm)">Instantly ⚡</span></div>
+<div class="c-row"><span class="c-key">From</span><span class="c-val" id="conf-from">Finlo Main · •••• 4821</span></div>
+</div>
+</div>
+<div style="height:10px"></div>
+</div>
+<div class="act-pad">
+<button class="btn-main" id="exec-send-btn" data-action="exec-send">Send GHS <span id="conf-btn-amt">0</span></button>
+<button class="btn-sec" data-action="go-step" data-arg="2">Edit amount</button>
+</div>
+</div>
+<div class="send-succ" id="send-succ" role="status" aria-live="polite">
+<div class="succ-ring">✓</div>
+<div style="font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.03em" id="suc-title">Sent!</div>
+<div style="font-size:38px;font-weight:700;color:var(--grn);letter-spacing:-.04em" id="suc-amt">GHS 0</div>
+<div style="font-size:14px;color:var(--ink3);text-align:center;line-height:1.6" id="suc-sub">Money is on its way.</div>
+<div class="succ-det">
+<div class="c-row"><span class="c-key">Transfer ID</span><span class="c-val" id="suc-ref" style="font-family:monospace;font-size:11px">FNL-0000</span></div>
+<div class="c-row"><span class="c-key">Time</span><span class="c-val" id="suc-time">Today</span></div>
+<div class="c-row"><span class="c-key">Fee</span><span class="c-val" style="color:var(--grn)">Free</span></div>
+</div>
+<button class="btn-main" data-action="finish-send">Done</button>
+<button class="btn-sec" data-action="send-another">Send another</button>
+</div>
+</div>
+</section>
+
+<!-- SAVE -->
+<section class="scr" id="scr-save" aria-label="Savings">
+<div class="sv-hero">
+<div class="sv-top">
+<div><div class="sv-title">Savings</div><div class="sv-sub">Set it. Forget it. Hit it.</div></div>
+<button class="icobtn" data-action="savings-history" style="background:rgba(245,240,232,.1)" aria-label="Savings history"><svg width="16" height="16" fill="none" stroke="rgba(245,240,232,.7)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+</div>
+<div class="sv-tot"><div class="sv-tot-lbl">Total saved</div><div class="sv-tot-amt" id="f-saved">GHS 2,640</div><div class="sv-tot-meta"><span class="sv-up" id="f-saved-change">▲ +GHS 340 this month</span><span>·</span><span id="f-goalcount">3 active goals</span></div></div>
+</div>
+<div class="save-tabs" role="tablist">
+<button class="save-tab on" id="svtab-goals" role="tab" aria-selected="true" data-action="set-save-tab" data-arg="goals">Goals</button>
+<button class="save-tab" id="svtab-locked" role="tab" aria-selected="false" data-action="set-save-tab" data-arg="locked">Locked savings</button>
+</div>
+<div class="scroll" id="sv-panel-goals">
+<div style="padding:18px 18px 100px">
+<div class="sec-hdr"><span class="sec-title">Active goals</span></div>
+<div id="goals-list"></div>
+<button class="add-goal-btn" data-action="open-sheet" data-arg="newgoal" aria-label="Create a new goal"><svg width="20" height="20" fill="none" stroke="var(--fm)" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="add-goal-text">Create a new goal</span></button>
+</div>
+</div>
+<div class="scroll" id="sv-panel-locked" style="display:none">
+<div style="padding:18px 18px 100px">
+<div id="lock-active"></div>
+<div class="sec-hdr" style="margin-bottom:14px"><span class="sec-title">Lock your money, earn more</span></div>
+<div id="lock-plans"></div>
+<div style="background:rgba(36,77,60,.06);border-radius:14px;padding:14px 16px;font-size:12px;color:var(--ink3);line-height:1.65">🔒 Locked savings are subject to Bank of Ghana regulations. Early withdrawal may incur penalties. Rates effective Dec 2024.</div>
+</div>
+</div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="scr" id="scr-insights" aria-label="Spending insights">
+<div class="ins-hero">
+<div class="ins-topbar">
+<div class="ins-title">Insights</div>
+<div class="period-pills" role="group" aria-label="Time period">
+<button class="period-pill" data-action="set-period" data-arg="week" aria-pressed="false">Week</button>
+<button class="period-pill on" data-action="set-period" data-arg="month" aria-pressed="true">Month</button>
+<button class="period-pill" data-action="set-period" data-arg="year" aria-pressed="false">Year</button>
+</div>
+</div>
+<div class="donut-wrap">
+<div class="donut-inner">
+<svg width="148" height="148" viewBox="0 0 148 148" role="img" aria-labelledby="donut-title"><title id="donut-title">Spending breakdown by category</title><g transform="translate(74,74)" id="donut-g"></g></svg>
+<div class="donut-center"><div class="donut-total" id="donut-total">GHS 680</div><div class="donut-lbl">SPENT</div></div>
+</div>
+<div class="donut-legend" id="donut-legend"></div>
+</div>
+<div class="week-chart">
+<div class="week-lbl2">Daily spending · last 7 days</div>
+<div class="week-bars" role="list" aria-label="Daily spending" id="week-bars"></div>
+</div>
+</div>
+<div class="budget-strip">
+<span style="font-size:14px">📊</span>
+<div style="flex:1">
+<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:11px;color:var(--ink3)" id="f-budget-lbl">30-day budget</span><span style="font-size:13px;font-weight:700;color:var(--ink)" id="f-budget-line">GHS 680 / 1,000</span></div>
+<div style="height:5px;background:var(--surf2);border-radius:3px;overflow:hidden"><div class="budget-fill" id="budget-fill"></div></div>
+</div>
+<button style="background:var(--surf);border:none;border-radius:var(--rpill);padding:6px 12px;font-size:11px;font-weight:500;color:var(--fm);cursor:pointer;font-family:var(--font)" data-action="open-sheet" data-arg="budget" aria-label="Edit budget">Edit</button>
+</div>
+<div class="scroll">
+<div style="padding:14px 18px 80px">
+<div class="sec-hdr" style="margin-bottom:14px"><span class="sec-title">By category</span></div>
+<div id="cat-list"></div>
+<div style="margin-top:20px"><div class="sec-hdr"><span class="sec-title" id="f-mc-title">vs. previous 30 days</span></div></div>
+<div class="mc-card">
+<div class="mc-row"><div><div class="mc-lbl" id="f-mc-this-lbl">Last 30 days</div><div class="mc-amt" id="f-mc-this">GHS 680</div></div><div style="text-align:right"><div class="mc-lbl" id="f-mc-prev-lbl">Previous 30 days</div><div class="mc-amt" style="color:var(--ink3)" id="f-mc-prev">GHS 1,020</div></div></div>
+<div class="mc-track"><div class="mc-fill" id="f-mc-bar"></div></div>
+<div style="display:flex;align-items:center;gap:8px"><span class="pill grn" id="f-mc-pill">▼ 17% lower</span><span style="font-size:11px;color:var(--ink3)" id="f-mc-note"></span></div>
+</div>
+<div style="margin-top:4px"><div class="sec-hdr"><span class="sec-title">Top merchant</span></div></div>
+<div id="top-merchant"></div>
+<div style="height:8px"></div>
+</div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section class="scr" id="scr-profile" aria-label="Profile and settings">
+<div class="p-hero">
+<div class="av-lg" id="p-av" aria-hidden="true">KA</div>
+<div class="p-name" id="p-name">Kwame Asante</div>
+<div class="p-handle" id="p-handle">@kwame.a · +233 24 000 0001</div>
+<div style="display:flex;justify-content:center"><div class="p-level">⭐ Gold member</div></div>
+<div class="p-stats"><div class="pst"><div class="pstn" id="f-stat-tx">48</div><div class="pstl">Transfers</div></div><div class="pst"><div class="pstn" id="f-stat-goals">3</div><div class="pstl">Goals</div></div><div class="pst"><div class="pstn" style="font-size:14px" id="f-stat-sent">GHS 12K</div><div class="pstl">Total sent</div></div></div>
+</div>
+<div class="scroll">
+<div class="settings-list">
+<div class="sg-lbl">Account</div>
+<div class="sg">
+<div class="si" data-action="toast" data-arg="Personal information" role="button" tabindex="0"><div class="s-ico" style="background:rgba(36,77,60,.08)">👤</div><span class="s-lbl">Personal information</span><span class="s-arr">›</span></div>
+<div class="si" data-action="toast" data-arg="2 bank accounts linked" role="button" tabindex="0"><div class="s-ico" style="background:rgba(59,130,196,.1)">🏦</div><span class="s-lbl">Linked bank accounts</span><span class="s-val">2 linked</span><span class="s-arr">›</span></div>
+<div class="si" data-action="go" data-arg="card" role="button" tabindex="0"><div class="s-ico" style="background:rgba(36,77,60,.08)">💳</div><span class="s-lbl">My cards</span><span class="s-val">2 cards</span><span class="s-arr">›</span></div>
+<div class="si" data-action="toast" data-arg="Identity verified ✓" role="button" tabindex="0"><div class="s-ico" style="background:rgba(61,170,120,.1)">✅</div><span class="s-lbl">Identity verified</span><span class="s-val" style="color:var(--grn)">Verified</span></div>
+</div>
+<div class="sg-lbl">Security</div>
+<div class="sg">
+<div class="si"><div class="s-ico" style="background:rgba(155,89,182,.1)">👁️</div><span class="s-lbl" id="lbl-bio">Face ID / Fingerprint</span><button class="tgl" id="tgl-bio" role="switch" aria-checked="true" aria-labelledby="lbl-bio" data-action="toggle-setting" data-arg="biometrics"></button></div>
+<div class="si" data-action="change-pin" role="button" tabindex="0"><div class="s-ico" style="background:rgba(232,160,32,.1)">🔢</div><span class="s-lbl">Change PIN</span><span class="s-arr">›</span></div>
+<div class="si" data-action="open-sheet" data-arg="limits" role="button" tabindex="0"><div class="s-ico" style="background:rgba(224,90,75,.1)">🛡️</div><span class="s-lbl">Transaction limits</span><span class="s-val" id="f-limit-sval">GHS 5,000/day</span><span class="s-arr">›</span></div>
+<div class="si" data-action="toast" data-arg="1 trusted device" role="button" tabindex="0"><div class="s-ico" style="background:rgba(36,77,60,.08)">📱</div><span class="s-lbl">Trusted devices</span><span class="s-val">1 device</span><span class="s-arr">›</span></div>
+</div>
+<div class="sg-lbl">Preferences</div>
+<div class="sg">
+<div class="si"><div class="s-ico" style="background:rgba(36,77,60,.08)">🔔</div><span class="s-lbl" id="lbl-notif">Push notifications</span><button class="tgl" id="tgl-notif" role="switch" aria-checked="true" aria-labelledby="lbl-notif" data-action="toggle-setting" data-arg="push"></button></div>
+<div class="si"><div class="s-ico" style="background:rgba(36,77,60,.08)">📧</div><span class="s-lbl" id="lbl-email">Email receipts</span><button class="tgl off" id="tgl-email" role="switch" aria-checked="false" aria-labelledby="lbl-email" data-action="toggle-setting" data-arg="emailReceipts"></button></div>
+<div class="si" data-action="toast" data-arg="Language: English (Ghana)" role="button" tabindex="0"><div class="s-ico" style="background:rgba(232,160,32,.1)">🌍</div><span class="s-lbl">Language</span><span class="s-val">English (GH)</span><span class="s-arr">›</span></div>
+</div>
+<div class="sg-lbl">Rewards</div>
+<div class="sg">
+<div class="si" data-action="toast" data-arg="Finlo Gold · 0% fees and priority support" role="button" tabindex="0"><div class="s-ico" style="background:rgba(232,160,32,.1)">⭐</div><span class="s-lbl">Finlo Gold membership</span><span class="s-val" style="color:var(--gd)">Active</span><span class="s-arr">›</span></div>
+<div class="si" data-action="open-sheet" data-arg="qr" role="button" tabindex="0"><div class="s-ico" style="background:rgba(61,170,120,.1)">🎁</div><span class="s-lbl">Refer a friend</span><span class="s-val" style="color:var(--grn)">Earn GHS 20</span><span class="s-arr">›</span></div>
+</div>
+<div class="sg-lbl">Support</div>
+<div class="sg">
+<div class="si" data-action="toast" data-arg="Help centre" role="button" tabindex="0"><div class="s-ico" style="background:rgba(59,130,196,.1)">❓</div><span class="s-lbl">Help centre</span><span class="s-arr">›</span></div>
+<div class="si" data-action="toast" data-arg="Live chat · Agent online" role="button" tabindex="0"><div class="s-ico" style="background:rgba(61,170,120,.1)">💬</div><span class="s-lbl">Live chat support</span><span class="s-val" style="color:var(--grn)">Online</span><span class="s-arr">›</span></div>
+<div class="si" data-action="toast" data-arg="v2.4.1 · Up to date" role="button" tabindex="0"><div class="s-ico" style="background:rgba(36,77,60,.08)">ℹ️</div><span class="s-lbl">App version</span><span class="s-val">v2.4.1</span></div>
+<div class="si" data-action="confirm-sign-out" role="button" tabindex="0"><div class="s-ico" style="background:rgba(224,90,75,.08)">↩️</div><span class="s-lbl" style="color:var(--red)">Sign out</span></div>
+</div>
+<div style="height:8px"></div>
+</div>
+</div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section class="scr" id="scr-notif" aria-label="Notifications">
+<div class="shdr">
+<button class="bk" data-action="go-back" aria-label="Back"><svg width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+<span class="htitle">Notifications</span>
+<button class="hact" id="mark-read-btn" data-action="mark-all-read">Mark all read</button>
+</div>
+<div class="scroll"><div style="padding:8px 18px 100px" id="notif-list"></div></div>
+</section>
+
+<!-- FOREX -->
+<section class="scr" id="scr-forex" aria-label="Forex and international transfers">
+<div class="shdr dk" style="background:linear-gradient(155deg,#14142a,#1e1e40)">
+<button class="bk lt" data-action="go-back" aria-label="Back"><svg width="16" height="16" fill="none" stroke="var(--cream)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+<span class="htitle lt">Forex and Send Abroad</span>
+<button class="hact lt" data-action="toast" data-arg="Rate alert set ✓">Alert</button>
+</div>
+<div class="scroll">
+<div class="fx-hero">
+<div class="fx-conv">
+<div class="fx-lbl" id="fx-from-lbl">You send</div>
+<div class="fx-cur-sel" id="fx-from-sel" data-action="fx-pick" data-arg="from" role="button" tabindex="0"><span class="fx-flag" id="fx-from-flag">🇬🇭</span><span class="fx-code" id="fx-from-code">GHS</span><span style="font-size:11px;color:rgba(255,255,255,.4);margin-left:4px" id="fx-from-name">Ghanaian Cedi</span><span class="fx-caret">▾</span></div>
+<input class="fx-big-inp" id="fx-inp" type="text" inputmode="decimal" value="1000" data-input="update-forex" aria-label="Amount to convert">
+<div class="fx-swap" data-action="fx-swap" role="button" tabindex="0" aria-label="Swap currencies"><div class="fx-swap-btn">⇅</div></div>
+<div class="fx-lbl" id="fx-to-lbl">Recipient gets</div>
+<div class="fx-cur-sel" id="fx-to-sel" data-action="fx-pick" data-arg="to" role="button" tabindex="0"><span class="fx-flag" id="fx-flag">🇺🇸</span><span class="fx-code" id="fx-code">USD</span><span style="font-size:11px;color:rgba(255,255,255,.4);margin-left:4px" id="fx-name">US Dollar</span><span class="fx-caret">▾</span></div>
+<div class="fx-result" id="fx-result" role="status" aria-live="polite">$83.50</div>
+<div class="fx-rate-note" id="fx-rate-note">1 GHS = 0.0835 USD · Live rate</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:10px"><div class="fx-badge" id="fx-badge">▲ +0.12% today</div><span style="font-size:11px;color:rgba(255,255,255,.3)">Fee: Free for Gold</span></div>
+</div>
+<div style="margin-top:14px"><button class="btn-main gold" data-action="toast" data-arg="Sending abroad opens soon. Rates above are live.">Send abroad</button></div>
+</div>
+<div style="padding:16px 18px 6px"><span class="sec-title">Exchange rates today</span></div>
+<div class="cur-grid" id="cur-grid"></div>
+<div style="height:24px"></div>
+</div>
+</section>
+
+<!-- BILLS -->
+<section class="scr" id="scr-bills" aria-label="Pay bills">
+<div class="shdr">
+<button class="bk" data-action="go-back" aria-label="Back"><svg width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+<span class="htitle">Pay a bill</span>
+<button class="hact" data-action="toast" data-arg="No scheduled payments yet">Scheduled</button>
+</div>
+<div class="scroll">
+<div class="bills-grid" id="bills-grid"></div>
+<div style="padding:0 18px 100px">
+<div class="sec-hdr"><span class="sec-title">Recent bills</span><button class="sec-link" data-action="go" data-arg="txhistory">See all</button></div>
+<div class="list-card" id="bills-recent"></div>
+</div>
+</div>
+</section>
+
+<!-- CARD -->
+<section class="scr" id="scr-card" aria-label="Card detail">
+<div class="shdr">
+<button class="bk" data-action="go-back" aria-label="Back"><svg width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+<span class="htitle">My card</span>
+<button class="hact" data-action="open-sheet" data-arg="limits">Settings</button>
+</div>
+<div class="scroll">
+<div style="padding:22px;display:flex;justify-content:center">
+<div class="card-3d" id="card-visual" role="img" aria-label="Finlo main card ending 4821">
+<div><div class="card-chip"><svg width="22" height="17" viewBox="0 0 22 17" fill="none" aria-hidden="true"><rect x="1" y="1" width="20" height="15" rx="2" stroke="rgba(200,136,26,.55)" stroke-width="1"/><line x1="1" y1="6" x2="21" y2="6" stroke="rgba(200,136,26,.45)"/><line x1="1" y1="11" x2="21" y2="11" stroke="rgba(200,136,26,.45)"/><line x1="8" y1="1" x2="8" y2="16" stroke="rgba(200,136,26,.45)"/><line x1="14" y1="1" x2="14" y2="16" stroke="rgba(200,136,26,.45)"/></svg></div></div>
+<div><div class="card-num" id="card-num">4821 •••• •••• 4821</div><div class="card-bot"><div><div class="card-holder" id="card-holder">Kwame Asante</div><div class="card-exp" id="card-exp">Exp 12/27</div></div><div class="card-brand">FINLO</div></div></div>
+</div>
+</div>
+<div style="text-align:center;margin-bottom:18px">
+<div style="font-size:10px;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Available balance</div>
+<div style="font-size:34px;font-weight:700;color:var(--ink);letter-spacing:-.04em"><span id="f-cardbal">GHS 4,820</span><span style="font-size:19px;font-weight:400;opacity:.5" id="f-cardbal-dec">.00</span></div>
+<div class="card-status" id="card-status" role="status"></div>
+</div>
+<div class="card-acts-grid">
+<div class="card-act" id="freeze-act" data-action="freeze-card" role="button" tabindex="0" aria-pressed="false"><div class="card-act-ico" id="freeze-ico">🔒</div><div class="card-act-lbl" id="freeze-lbl">Freeze card</div></div>
+<div class="card-act" data-action="open-sheet" data-arg="carddet" role="button" tabindex="0"><div class="card-act-ico">👁️</div><div class="card-act-lbl">View details</div></div>
+<div class="card-act" data-action="change-pin" role="button" tabindex="0"><div class="card-act-ico">🔢</div><div class="card-act-lbl">Change PIN</div></div>
+<div class="card-act" id="report-act" data-action="report-card-lost" role="button" tabindex="0"><div class="card-act-ico">🚫</div><div class="card-act-lbl">Report lost</div></div>
+</div>
+<div class="sl-card">
+<div class="sl-row"><span style="font-size:13px;font-weight:600;color:var(--ink)">Daily spending limit</span><span style="font-size:13px;font-weight:700;color:var(--fm)" id="f-limit-line">GHS 1,800 / 5,000</span></div>
+<div class="sl-track"><div class="sl-fill" id="f-limit-bar"></div></div>
+<div style="font-size:11px;color:var(--ink3);margin-top:8px"><span id="f-limit-pct">36%</span> of daily limit used · <button class="inline-link" data-action="open-sheet" data-arg="limits">Adjust limit</button></div>
+</div>
+<div style="padding:0 18px 100px">
+<div class="sec-hdr"><span class="sec-title">Card transactions</span><button class="sec-link" data-action="go" data-arg="txhistory">See all</button></div>
+<div class="list-card" id="card-tx"></div>
+</div>
+</div>
+</section>
+
+<!-- REQUEST -->
+<section class="scr" id="scr-request" aria-label="Request money">
+<div class="shdr">
+<button class="bk" data-action="go-back" aria-label="Back"><svg width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+<span class="htitle">Request money</span>
+<button class="hact" data-action="open-sheet" data-arg="qr">QR code</button>
+</div>
+<div class="req-chips-row" id="req-chips" role="group" aria-label="Request from"></div>
+<div id="req-empty" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px;gap:12px;text-align:center">
+<div style="font-size:56px">🙋</div>
+<div style="font-size:15px;font-weight:600;color:var(--ink2)">Who are you requesting from?</div>
+<div style="font-size:12px;color:var(--ink3);line-height:1.6;max-width:220px">Tap a contact above, or share your QR code to accept money from anyone</div>
+<div style="margin-top:16px;width:100%">
+<button class="qr-teaser" data-action="open-sheet" data-arg="qr"><div class="qr-ico">▣</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Your payment QR</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Share to receive instantly</div></div><span style="color:var(--ink3);margin-left:auto">›</span></button>
+</div>
+</div>
+<div id="req-form" style="display:none;flex:1;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--surf);border-bottom:1px solid var(--bdr2)">
+<div id="req-sel-av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;background:rgba(61,170,120,.12);color:#3DAA78">AB</div>
+<div style="flex:1"><div id="req-sel-name" style="font-size:14px;font-weight:600;color:var(--ink)">Abena Boateng</div><div id="req-sel-sub" style="font-size:11px;color:var(--ink3)">@abena.b</div></div>
+<button class="chg-btn" data-action="clear-req">Change</button>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px">
+<div style="font-size:16px;font-weight:500;color:var(--ink3);margin-bottom:6px">GHS</div>
+<input class="req-amt-inp" id="req-amt" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount to request in GHS">
+<div style="margin-top:14px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3)"><svg width="13" height="13" fill="none" stroke="var(--ink3)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><input class="note-inp" id="req-note" type="text" placeholder="What's it for? (optional)" maxlength="40" aria-label="Request note"></div>
+<div class="q-amts"><button class="q-amt" data-action="set-req-amt" data-arg="50">GHS 50</button><button class="q-amt" data-action="set-req-amt" data-arg="100">GHS 100</button><button class="q-amt" data-action="set-req-amt" data-arg="200">GHS 200</button><button class="q-amt" data-action="set-req-amt" data-arg="500">GHS 500</button></div>
+</div>
+<div class="act-pad"><button class="btn-main" data-action="send-request">Send request</button><button class="btn-sec" data-action="open-sheet" data-arg="qr">Share payment link</button></div>
+</div>
+</section>
+
+<!-- TX HISTORY -->
+<section class="scr" id="scr-txhistory" aria-label="Transaction history">
+<div class="shdr">
+<button class="bk" data-action="go-back" aria-label="Back"><svg width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+<span class="htitle">All transactions</span>
+<button class="hact" data-action="export-statement">Export</button>
+</div>
+<div class="filter-chips" role="group" aria-label="Filter transactions">
+<button class="filter-chip on" data-action="set-filter" data-arg="all" aria-pressed="true">All</button>
+<button class="filter-chip" data-action="set-filter" data-arg="sent" aria-pressed="false">Sent</button>
+<button class="filter-chip" data-action="set-filter" data-arg="received" aria-pressed="false">Received</button>
+<button class="filter-chip" data-action="set-filter" data-arg="bills" aria-pressed="false">Bills</button>
+<button class="filter-chip" data-action="set-filter" data-arg="savings" aria-pressed="false">Savings</button>
+</div>
+<div class="scroll"><div style="padding:8px 18px 100px" id="tx-list">
+<div id="tx-rows"></div>
+<div id="tx-empty" class="empty" style="display:none"><div class="empty-ico">🗂️</div><div class="empty-title">Nothing in this filter</div><div class="empty-body">You have no transactions of this type yet. Your other activity is still here.</div><div class="empty-acts"><button class="empty-btn" data-action="clear-tx-filter">Show all transactions</button></div></div>
+<div style="display:flex;justify-content:center;padding:18px 0 6px" id="tx-more-wrap"><button class="more-btn" id="tx-more" data-action="history-more">Show older transactions</button></div>
+</div></div>
+</section>
+</div>
+
+<nav class="bnav hide" id="bnav" role="navigation" aria-label="Main navigation">
+<button class="nb on" id="nb-home" data-action="nav-to" data-arg="home" aria-label="Home" aria-current="page"><div class="nb-ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><div class="nb-pip"></div></div><span class="nb-lbl">Home</span></button>
+<button class="nb off" id="nb-send" data-action="go-to-send" aria-label="Send money"><div class="nb-ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><div class="nb-pip"></div></div><span class="nb-lbl">Send</span></button>
+<button class="nb off" id="nb-save" data-action="nav-to" data-arg="save" aria-label="Savings"><div class="nb-ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20A10 10 0 0 1 12 2z"/><path d="M12 6v6l4 2"/></svg><div class="nb-pip"></div></div><span class="nb-lbl">Save</span></button>
+<button class="nb off" id="nb-insights" data-action="nav-to" data-arg="insights" aria-label="Insights"><div class="nb-ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><div class="nb-pip"></div></div><span class="nb-lbl">Insights</span></button>
+<button class="nb off" id="nb-profile" data-action="nav-to" data-arg="profile" aria-label="Profile"><div class="nb-ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div class="nb-pip"></div></div><span class="nb-lbl">Profile</span></button>
+</nav>
+
+
+<!-- TX DETAIL -->
+<div class="sovl" id="ov-tx"></div>
+<div class="bsh" id="sh-tx" role="dialog" aria-modal="true" aria-label="Transaction detail">
+<div class="sh-drag"></div>
+<div class="sh-body">
+<div style="text-align:center;padding:16px 20px 10px">
+<div id="tx-d-ico" style="width:70px;height:70px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px"></div>
+<div id="tx-d-name" style="font-size:20px;font-weight:700;color:var(--ink)"></div>
+<div id="tx-d-amt" style="font-size:38px;font-weight:700;letter-spacing:-.04em;margin:8px 0 16px"></div>
+<div style="display:flex;justify-content:center" id="tx-d-pill"></div>
+</div>
+<div class="det-rows">
+<div class="det-row"><span class="det-k">Category</span><span class="det-v" id="tx-d-cat"></span></div>
+<div class="det-row"><span class="det-k">Date and time</span><span class="det-v" id="tx-d-dt"></span></div>
+<div class="det-row" id="tx-d-note-row" hidden><span class="det-k">Note</span><span class="det-v" id="tx-d-note"></span></div>
+<div class="det-row"><span class="det-k">Reference</span><span class="det-v" id="tx-d-ref" style="font-family:monospace;font-size:11px"></span></div>
+<div class="det-row"><span class="det-k">Transfer fee</span><span class="det-v" style="color:var(--grn)">Free</span></div>
+</div>
+<div class="sh-acts">
+<div class="sh-act" data-action="tx-receipt" role="button" tabindex="0"><div class="sh-act-ico">📄</div><div class="sh-act-lbl">Receipt</div></div>
+<div class="sh-act" data-action="toast" data-arg="Dispute raised. Team notified." role="button" tabindex="0"><div class="sh-act-ico">⚠️</div><div class="sh-act-lbl">Dispute</div></div>
+<div class="sh-act" data-action="copy-tx-ref" role="button" tabindex="0"><div class="sh-act-ico">🔗</div><div class="sh-act-lbl">Copy reference</div></div>
+</div>
+<div style="padding:12px 20px 32px"><button class="btn-main" id="tx-d-again" data-action="send-again">Send again</button></div>
+</div>
+</div>
+
+<!-- ADD MONEY -->
+<div class="sovl" id="ov-addmoney"></div>
+<div class="bsh" id="sh-addmoney" role="dialog" aria-modal="true" aria-label="Add money">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Add money</span><button class="sh-x" data-action="close-sheet" data-arg="addmoney" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 8px">
+<div style="margin-bottom:14px"><label class="nf-label" for="add-amt">Amount to add (GHS)</label><input class="nf-input" id="add-amt" type="text" inputmode="decimal" placeholder="e.g. 500" autocomplete="off"></div>
+<button class="add-opt" data-action="add-money" data-arg="momo"><div class="add-opt-ico" style="background:rgba(232,160,32,.1)">📱</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">MTN MoMo</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Add from your MoMo wallet instantly</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="add-money" data-arg="bank"><div class="add-opt-ico" style="background:rgba(59,130,196,.1)">🏦</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Bank transfer</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">From any Ghanaian bank account</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="add-money" data-arg="card"><div class="add-opt-ico" style="background:rgba(139,92,246,.1)">💳</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Debit or credit card</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Visa and Mastercard accepted</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="copy-account"><div class="add-opt-ico" style="background:rgba(61,170,120,.1)">📤</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">My account number</div><div style="font-size:11px;color:var(--ink3);margin-top:2px"><span id="f-acct-no">0023841291</span> · tap to copy</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+</div>
+<div style="padding:4px 20px 32px"><div style="background:var(--surf);border-radius:14px;padding:14px 16px;font-size:12px;color:var(--ink3);line-height:1.6">💡 MoMo and card top-ups arrive within seconds. Bank transfers may take up to 2 hours.</div></div>
+</div>
+</div>
+
+<!-- MORE ACTIONS -->
+<div class="sovl" id="ov-more"></div>
+<div class="bsh" id="sh-more" role="dialog" aria-modal="true" aria-label="More actions">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">More actions</span><button class="sh-x" data-action="close-sheet" data-arg="more" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 32px">
+<button class="add-opt" data-action="go" data-arg="request" data-dismiss><div class="add-opt-ico" style="background:rgba(61,170,120,.1)">🙋</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Request money</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Ask someone to pay you</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="open-sheet" data-arg="split" data-dismiss><div class="add-opt-ico" style="background:rgba(59,130,196,.1)">÷</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Split a bill</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Divide a cost between friends</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="go" data-arg="forex" data-dismiss><div class="add-opt-ico" style="background:rgba(139,92,246,.1)">🌍</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Send abroad</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Forex transfers to 45+ countries</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="open-sheet" data-arg="qr" data-dismiss><div class="add-opt-ico" style="background:rgba(36,77,60,.08)">▣</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">My QR code</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Let anyone pay you by scanning</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="go" data-arg="txhistory" data-dismiss><div class="add-opt-ico" style="background:rgba(232,160,32,.1)">🗂️</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Transaction history</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Search, filter and export</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+<button class="add-opt" data-action="reset-demo" style="margin-top:4px"><div class="add-opt-ico" style="background:rgba(110,135,120,.12)">↺</div><div><div style="font-size:14px;font-weight:600;color:var(--ink)">Reset demo data</div><div style="font-size:11px;color:var(--ink3);margin-top:2px">Put the balance, goals and history back to the start</div></div><div style="margin-left:auto;color:var(--ink3)">›</div></button>
+</div></div>
+</div>
+
+<!-- SPLIT BILL -->
+<div class="sovl" id="ov-split"></div>
+<div class="bsh" id="sh-split" role="dialog" aria-modal="true" aria-label="Split a bill">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Split a bill</span><button class="sh-x" data-action="close-sheet" data-arg="split" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 28px;display:flex;flex-direction:column;gap:14px">
+<div><label class="nf-label" for="split-total">Total amount (GHS)</label><input class="nf-input" type="text" inputmode="decimal" id="split-total" placeholder="e.g. 200" data-input="split-calc" autocomplete="off"></div>
+<div style="display:flex;flex-direction:column;gap:10px" id="split-members"></div>
+<p class="field-hint" id="split-hint"></p>
+<button class="btn-sec" id="split-even-btn" data-action="split-even">Split equally between 4</button>
+<button class="btn-main" data-action="send-split">Send requests</button>
+</div></div>
+</div>
+
+<!-- NEW GOAL -->
+<div class="sovl" id="ov-newgoal"></div>
+<div class="bsh" id="sh-newgoal" role="dialog" aria-modal="true" aria-label="Create a new savings goal">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">New savings goal</span><button class="sh-x" data-action="close-sheet" data-arg="newgoal" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 28px;display:flex;flex-direction:column;gap:14px">
+<div><div class="nf-label">Choose an icon</div><div class="emoji-row" id="emoji-row">
+<button class="emoji-btn sel" data-action="sel-emoji" aria-pressed="true" aria-label="Phone">📱</button><button class="emoji-btn" data-action="sel-emoji" aria-pressed="false" aria-label="House">🏠</button><button class="emoji-btn" data-action="sel-emoji" aria-pressed="false" aria-label="Travel">✈️</button><button class="emoji-btn" data-action="sel-emoji" aria-pressed="false" aria-label="Education">🎓</button><button class="emoji-btn" data-action="sel-emoji" aria-pressed="false" aria-label="Car">🚗</button><button class="emoji-btn" data-action="sel-emoji" aria-pressed="false" aria-label="Wedding">💍</button><button class="emoji-btn" data-action="sel-emoji" aria-pressed="false" aria-label="Gift">🎁</button><button class="emoji-btn" data-action="sel-emoji" aria-pressed="false" aria-label="Business">💼</button>
+</div></div>
+<div><label class="nf-label" for="ng-name">Goal name</label><input class="nf-input" type="text" id="ng-name" placeholder="e.g. New laptop, School fees..." maxlength="40" autocomplete="off"></div>
+<div><label class="nf-label" for="ng-target">Target amount (GHS)</label><input class="nf-input" type="text" inputmode="decimal" id="ng-target" placeholder="e.g. 1500" autocomplete="off"></div>
+<div><label class="nf-label" for="ng-date">Target date</label><input class="nf-input" type="date" id="ng-date"></div>
+<p class="field-hint" id="ng-hint"></p>
+<div><div class="nf-label">Auto-save frequency</div><div class="freq-row" id="freq-row">
+<button class="freq-btn" data-action="sel-freq" data-arg="daily" aria-pressed="false">Daily</button><button class="freq-btn sel" data-action="sel-freq" data-arg="weekly" aria-pressed="true">Weekly</button><button class="freq-btn" data-action="sel-freq" data-arg="monthly" aria-pressed="false">Monthly</button><button class="freq-btn" data-action="sel-freq" data-arg="manual" aria-pressed="false">Manual</button>
+</div></div>
+<button class="btn-main" data-action="create-goal">Create goal</button>
+<button class="btn-sec" data-action="close-sheet" data-arg="newgoal">Cancel</button>
+</div></div>
+</div>
+
+<!-- GOAL DETAIL -->
+<div class="sovl" id="ov-goal"></div>
+<div class="bsh" id="sh-goal" role="dialog" aria-modal="true" aria-label="Goal detail">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title" id="gd-title">Goal detail</span><button class="sh-x" data-action="close-sheet" data-arg="goal" aria-label="Close">✕</button></div>
+<div class="sh-body">
+<div style="text-align:center;padding:12px 20px 20px">
+<div style="font-size:52px;margin-bottom:10px" id="gd-ico">📱</div>
+<div style="font-size:44px;font-weight:700;color:var(--fm);letter-spacing:-.04em" id="gd-pct">78%</div>
+<div style="font-size:13px;color:var(--ink3);margin:4px 0 16px" id="gd-sub">GHS 1,200 of GHS 1,540</div>
+<div style="height:8px;background:var(--surf2);border-radius:4px;overflow:hidden"><div id="gd-bar" style="height:100%;border-radius:4px;width:0;transition:width 1s var(--ease)"></div></div>
+<div class="goal-status" id="gd-status"></div>
+</div>
+<div class="det-rows">
+<div class="det-row"><span class="det-k">Target</span><span class="det-v" id="gd-target">GHS 1,540</span></div>
+<div class="det-row"><span class="det-k">Saved so far</span><span class="det-v" id="gd-saved">GHS 1,200</span></div>
+<div class="det-row"><span class="det-k">Remaining</span><span class="det-v" id="gd-remaining">GHS 340</span></div>
+<div class="det-row"><span class="det-k">Target date</span><span class="det-v" id="gd-eta">Jan 15, 2025</span></div>
+<div class="det-row"><span class="det-k">Auto-save</span><span class="det-v" id="gd-auto">GHS 80 / week</span></div>
+</div>
+<div class="sh-acts">
+<div class="sh-act" data-action="withdraw-goal" role="button" tabindex="0"><div class="sh-act-ico">↩️</div><div class="sh-act-lbl">Move to wallet</div></div>
+<div class="sh-act" data-action="toast" data-arg="Auto-save settings" role="button" tabindex="0"><div class="sh-act-ico">⚙️</div><div class="sh-act-lbl">Edit auto-save</div></div>
+<div class="sh-act" data-action="toast" data-arg="Goal link copied" role="button" tabindex="0"><div class="sh-act-ico">🔗</div><div class="sh-act-lbl">Share goal</div></div>
+</div>
+<div style="padding:14px 20px 32px;display:flex;flex-direction:column;gap:10px">
+<div><label class="nf-label" for="gd-amt">Top-up amount (GHS)</label><input class="nf-input" id="gd-amt" type="text" inputmode="decimal" placeholder="100" autocomplete="off"></div>
+<button class="btn-main" id="gd-topup" data-action="top-up-goal">Top up now</button>
+<button class="btn-sec" id="gd-pause" style="color:var(--red)" data-action="pause-goal">Pause this goal</button>
+</div>
+</div>
+</div>
+
+<!-- LOCKED SAVINGS -->
+<div class="sovl" id="ov-lock"></div>
+<div class="bsh" id="sh-lock" role="dialog" aria-modal="true" aria-label="Start locked savings">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Start locked savings</span><button class="sh-x" data-action="close-sheet" data-arg="lock" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 28px;display:flex;flex-direction:column;gap:14px">
+<div><label class="nf-label" for="lock-amt">Amount to lock (GHS)</label><input class="nf-input" type="text" inputmode="decimal" id="lock-amt" placeholder="e.g. 1000" data-input="calc-lock" autocomplete="off"></div>
+<div><div class="nf-label">Lock period</div><div class="freq-row" id="lock-row"></div></div>
+<div style="background:var(--surf);border-radius:16px;padding:16px">
+<div class="det-row" style="border:none;padding:6px 0"><span class="det-k">You lock</span><span class="det-v" id="lock-principal">GHS 0</span></div>
+<div class="det-row" style="border:none;padding:6px 0"><span class="det-k">Interest earned</span><span class="det-v" style="color:var(--grn)" id="lock-interest">GHS 0</span></div>
+<div class="det-row" style="border:none;padding:6px 0;border-top:1px solid var(--bdr2)"><span class="det-k" style="font-weight:600;color:var(--ink2)">You receive</span><span class="det-v" style="font-size:16px;color:var(--fm)" id="lock-total">GHS 0</span></div>
+<div style="font-size:11px;color:var(--ink3);margin-top:8px" id="lock-date">Matures in 30 days</div>
+</div>
+<button class="btn-main" data-action="start-lock">Lock my money</button>
+<button class="btn-sec" data-action="close-sheet" data-arg="lock">Cancel</button>
+</div></div>
+</div>
+
+<!-- BILL PAYMENT -->
+<div class="sovl" id="ov-bill"></div>
+<div class="bsh" id="sh-bill" role="dialog" aria-modal="true" aria-label="Pay bill">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Pay bill</span><button class="sh-x" data-action="close-sheet" data-arg="bill" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 28px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:14px;background:var(--surf);border-radius:16px;padding:16px">
+<div id="bill-ico" style="width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0"></div>
+<div><div id="bill-name" style="font-size:16px;font-weight:700;color:var(--ink)"></div><div id="bill-type" style="font-size:11px;color:var(--ink3);margin-top:2px"></div></div>
+</div>
+<div><label class="nf-label" for="bill-acct" id="bill-acct-lbl">Meter or account number</label><input class="nf-input" type="text" id="bill-acct" placeholder="e.g. 0123456789" inputmode="numeric" autocomplete="off"></div>
+<div><label class="nf-label" for="bill-amt">Amount (GHS)</label><input class="nf-input" type="text" inputmode="decimal" id="bill-amt" placeholder="e.g. 50" autocomplete="off">
+<div class="q-amts" style="justify-content:flex-start;margin-top:10px"><button class="q-amt" data-action="bill-amount" data-arg="20">GHS 20</button><button class="q-amt" data-action="bill-amount" data-arg="50">GHS 50</button><button class="q-amt" data-action="bill-amount" data-arg="100">GHS 100</button><button class="q-amt" data-action="bill-amount" data-arg="200">GHS 200</button></div>
+</div>
+<div style="background:var(--surf);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--ink3)">Pay from: <strong style="color:var(--ink)" id="f-payfrom">Finlo Main · GHS 4,820</strong></div>
+<button class="btn-main" data-action="pay-bill">Pay now</button>
+<button class="btn-sec" data-action="close-sheet" data-arg="bill">Cancel</button>
+</div></div>
+</div>
+
+<!-- CARD DETAILS -->
+<div class="sovl" id="ov-carddet"></div>
+<div class="bsh" id="sh-carddet" role="dialog" aria-modal="true" aria-label="Full card details">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Card details</span><button class="sh-x" data-action="close-sheet" data-arg="carddet" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 32px">
+<div style="background:rgba(224,90,75,.06);border:1px solid rgba(224,90,75,.2);border-radius:14px;padding:14px 16px;display:flex;gap:10px;margin-bottom:16px">
+<span style="font-size:16px">⚠️</span>
+<p style="font-size:12px;color:var(--red);line-height:1.6">Never share these details over phone or text. Finlo staff will never ask for your full card number or CVV.</p>
+</div>
+<div class="det-rows" style="margin:0">
+<div class="det-row"><span class="det-k">Card number</span><span class="det-v" style="font-family:monospace;letter-spacing:.06em" id="cd-num">•••• •••• •••• 4821</span></div>
+<div class="det-row"><span class="det-k">CVV</span><span class="det-v" style="font-family:monospace" id="cvv-val">•••</span></div>
+<div class="det-row"><span class="det-k">Expiry</span><span class="det-v" id="cd-exp">12 / 27</span></div>
+<div class="det-row"><span class="det-k">Billing name</span><span class="det-v" id="cd-name">KWAME ASANTE</span></div>
+<div class="det-row"><span class="det-k">Card type</span><span class="det-v">Finlo Visa Debit</span></div>
+</div>
+<div style="margin-top:16px"><button class="btn-main" id="cvv-btn" data-action="reveal-cvv">Reveal CVV for 30 seconds</button></div>
+</div></div>
+</div>
+
+<!-- QR CODE -->
+<div class="sovl" id="ov-qr"></div>
+<div class="bsh" id="sh-qr" role="dialog" aria-modal="true" aria-label="Your payment QR code">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Your payment QR</span><button class="sh-x" data-action="close-sheet" data-arg="qr" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 32px;text-align:center">
+<p style="font-size:13px;color:var(--ink3);margin-bottom:20px;line-height:1.6">Anyone can scan this to send you money instantly. No Finlo account required.</p>
+<div class="qr-visual" role="img" aria-label="Payment QR code">
+<div class="qr-c tl"></div><div class="qr-c tr"></div><div class="qr-c bl"></div>
+<div class="qr-logo">F</div>
+</div>
+<div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px" id="qr-handle">@kwame.a</div>
+<div style="font-size:12px;color:var(--ink3);margin-bottom:20px" id="qr-link">finlo.app/pay/kwame.a</div>
+<div style="display:flex;gap:10px">
+<button class="btn-main" style="flex:1" data-action="copy-pay-link">Copy link</button>
+<button class="btn-sec" style="flex:1" data-action="toast" data-arg="QR code saved to photos">Save QR</button>
+</div>
+</div></div>
+</div>
+
+<!-- BUDGET -->
+<div class="sovl" id="ov-budget"></div>
+<div class="bsh" id="sh-budget" role="dialog" aria-modal="true" aria-label="Set monthly budget">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Spending budget</span><button class="sh-x" data-action="close-sheet" data-arg="budget" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 32px;display:flex;flex-direction:column;gap:18px">
+<div style="text-align:center">
+<div style="font-size:11px;color:var(--ink3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">Budget per 30 days</div>
+<div style="font-size:42px;font-weight:700;color:var(--ink);letter-spacing:-.04em">GHS <span id="budget-val">1,000</span></div>
+<div style="font-size:12px;color:var(--ink3);margin-top:6px" id="budget-hint">You've used GHS 680 (68%) so far</div>
+</div>
+<input class="slider" type="range" id="budget-slider" min="200" max="5000" step="100" value="1000" data-input="update-budget" aria-label="Budget per 30 days">
+<div class="q-amts"><button class="q-amt" data-action="set-budget" data-arg="500">GHS 500</button><button class="q-amt" data-action="set-budget" data-arg="1000">GHS 1,000</button><button class="q-amt" data-action="set-budget" data-arg="2000">GHS 2,000</button><button class="q-amt" data-action="set-budget" data-arg="3000">GHS 3,000</button></div>
+<div style="background:var(--surf);border-radius:14px;padding:14px 16px;font-size:12px;color:var(--ink3);line-height:1.6">💡 Finlo will alert you at 80% and again when you reach your budget.</div>
+<button class="btn-main" data-action="save-budget">Save budget</button>
+</div></div>
+</div>
+
+<!-- TRANSACTION LIMITS -->
+<div class="sovl" id="ov-limits"></div>
+<div class="bsh" id="sh-limits" role="dialog" aria-modal="true" aria-label="Transaction limits">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Transaction limits</span><button class="sh-x" data-action="close-sheet" data-arg="limits" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 20px 32px;display:flex;flex-direction:column;gap:18px">
+<div style="text-align:center">
+<div style="font-size:11px;color:var(--ink3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px">Daily spending limit</div>
+<div style="font-size:42px;font-weight:700;color:var(--ink);letter-spacing:-.04em">GHS <span id="limit-val">5,000</span></div>
+<div style="font-size:12px;color:var(--ink3);margin-top:6px" id="f-limit-today">GHS 85 used today</div>
+</div>
+<input class="slider" type="range" id="limit-slider" min="500" max="20000" step="500" value="5000" data-input="update-limit" aria-label="Daily spending limit">
+<div class="det-rows" style="margin:0">
+<div class="det-row"><span class="det-k">Single transfer max</span><span class="det-v">GHS 2,000</span></div>
+<div class="det-row"><span class="det-k">Monthly limit</span><span class="det-v">GHS 50,000</span></div>
+<div class="det-row"><span class="det-k">ATM withdrawal</span><span class="det-v">GHS 1,000 / day</span></div>
+</div>
+<div style="background:var(--surf);border-radius:14px;padding:14px 16px;font-size:12px;color:var(--ink3);line-height:1.6">🛡️ Limits are set by Bank of Ghana KYC tier. Raising them above GHS 10,000 requires additional verification.</div>
+<button class="btn-main" data-action="save-limit">Update limit</button>
+</div></div>
+</div>
+
+<!-- FX CURRENCY PICKER -->
+<div class="sovl" id="ov-fxcur"></div>
+<div class="bsh" id="sh-fxcur" role="dialog" aria-modal="true" aria-label="Select currency">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title">Select currency</span><button class="sh-x" data-action="close-sheet" data-arg="fxcur" aria-label="Close">✕</button></div>
+<div class="sh-body"><div style="padding:0 4px 32px" id="fxcur-list"></div></div>
+</div>
+
+<!-- CATEGORY DETAIL -->
+<div class="sovl" id="ov-cat"></div>
+<div class="bsh" id="sh-cat" role="dialog" aria-modal="true" aria-label="Category breakdown">
+<div class="sh-drag"></div>
+<div class="sh-hdr"><span class="sh-title" id="cat-d-title">Category</span><button class="sh-x" data-action="close-sheet" data-arg="cat" aria-label="Close">✕</button></div>
+<div class="sh-body">
+<div style="padding:0 20px 10px;text-align:center">
+<div id="cat-d-ico" style="width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px"></div>
+<div id="cat-d-amt" style="font-size:36px;font-weight:700;color:var(--ink);letter-spacing:-.04em"></div>
+<div id="cat-d-count" style="font-size:12px;color:var(--ink3);margin-top:4px"></div>
+</div>
+<div style="padding:0 20px 32px">
+<div style="background:var(--surf);border-radius:16px;padding:14px 16px;margin-bottom:14px">
+<div style="font-size:11px;color:var(--ink3);margin-bottom:8px" id="cat-d-share">Share of total spending</div>
+<div style="background:var(--surf2);border-radius:4px;height:8px;overflow:hidden"><div id="cat-d-bar" style="height:100%;border-radius:4px;width:0;transition:width 1s var(--ease)"></div></div>
+</div>
+<div style="font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px">Transactions in this category</div>
+<div id="cat-tx-list"></div>
+</div>
+</div>
+</div>
+
+
+<div class="statusbar-app" id="appstatus" role="status" aria-live="polite">
+  <span class="sync-dot" id="status-dot" aria-hidden="true"></span>
+  <span id="status-text">Offline</span>
+</div>
+
+<div class="undobar" id="undobar" role="status" aria-live="polite">
+  <svg class="undo-ring" viewBox="0 0 24 24" aria-hidden="true">
+    <circle class="trk" cx="12" cy="12" r="10"/>
+    <circle class="bar" id="undo-arc" cx="12" cy="12" r="10" stroke-dasharray="62.8" stroke-dashoffset="0"/>
+  </svg>
+  <span class="undo-msg" id="undo-msg"></span>
+  <button class="undo-btn" id="undo-btn" type="button">Undo</button>
+</div>
+
+<div class="sovl" id="ov-danger"></div>
+<div class="bsh" id="sh-danger" role="dialog" aria-modal="true" aria-labelledby="cd-title">
+  <div class="sh-drag"></div>
+  <div class="sh-body"><div class="confirm-danger">
+    <div class="cd-ico" id="cd-ico">⚠️</div>
+    <div class="cd-title" id="cd-title">Confirm</div>
+    <div class="cd-body" id="cd-body"></div>
+    <button class="btn-danger" id="cd-confirm">Confirm</button>
+    <button class="btn-sec" style="margin-top:10px" data-action="close-sheet" data-arg="danger">Cancel</button>
+  </div></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-ico">✓</span><span id="toast-msg"></span></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

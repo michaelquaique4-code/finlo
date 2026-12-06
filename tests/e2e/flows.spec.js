@@ -297,3 +297,23 @@ test('fills the screen on a phone @phone', async ({ page }) => {
   expect(Math.round(box.height)).toBe(vp.height);
   await expect(page.locator('#bnav')).toBeVisible();
 });
+
+test.describe('exchange rates', () => {
+  test('live rates are used and dated', async ({ page }) => {
+    await openApp(page);
+    await page.evaluate(() => window.__finlo.go('forex'));
+    await expect(page.locator('#fx-rate-note')).toHaveText('1 GHS = 0.08 USD · Updated 9h ago');
+    await expect(page.locator('#fx-result')).toHaveText('$80.00');
+    await expect(page.locator('#fx-badge')).toBeHidden();
+  });
+
+  test.describe('when they cannot be fetched', () => {
+    test.use({ rates: 'fail' });
+    test('the sample rates are labelled as samples', async ({ page }) => {
+      await openApp(page);
+      await page.evaluate(() => window.__finlo.go('forex'));
+      await expect(page.locator('#fx-rate-note')).toHaveText('1 GHS = 0.0835 USD · Sample rate. Live rates load when you are online.');
+      await expect(page.locator('#fx-result')).toHaveText('$83.50');
+    });
+  });
+});

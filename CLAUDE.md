@@ -31,6 +31,7 @@ src/state/
   store.js              run(mutation, input) -> result; notifies on success only
   persist.js            versioned localStorage save/load, migrations, cross-tab
 src/data/catalog.js     static reference data: limits, billers, currencies, lock plans
+src/data/rates.js       live exchange rates: fetch, validate, cache, fall back to catalog
 src/lib/format.js       money, dates, names, Ghana phone numbers. Pure
 src/ui/
   actions.js            delegated data-action / data-input handling, Enter/Space/Escape
@@ -178,6 +179,9 @@ Not done, and needs decisions before it can be:
   `connectivity.js` is where queued transfers would be replayed.
 - **Real auth and PIN.** The PIN is never stored or checked in this build; that has
   to happen server-side. Sign in accepts any valid Ghana mobile number.
-- **Rates** are static in `catalog.js`.
+- **Rates** come live from open.er-api.com in the browser (`data/rates.js`), cached
+  under `finlo:rates`, refreshed hourly at most, with catalog rates as a labelled
+  fallback. The day change only shows once two published days have been seen.
+  Tests never hit the network: the e2e fixture routes the request (`rates` option).
 - Placeholder toasts remain for things that need a partner or a backend: Face ID,
   forgot PIN, disputes, rate alerts, scheduled bills, sending abroad, help and chat.

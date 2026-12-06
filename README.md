@@ -53,6 +53,9 @@ from that store by pure selectors.
 
 - No server. Money moves inside this browser only.
 - The PIN is not stored or checked. That belongs on the server.
-- Exchange rates are fixed sample rates.
+- Exchange rates are fetched live in the browser from open.er-api.com (published once
+  a day, no key), cached on the device, and fall back to bundled sample rates, labelled
+  as such, when they cannot be fetched. A production build should take rates from the
+  server or a paid provider.
 - A few buttons show a short note instead of acting (Face ID, disputes, rate alerts,
   sending abroad, help and live chat), because they need a partner or a backend.

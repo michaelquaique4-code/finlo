@@ -30,15 +30,18 @@ export const BILLERS = [
   { id: 'school', name: 'School fees', short: 'School fees', ico: '🎓', type: 'Education', bg: 'rgba(232,160,32,.1)', acctLabel: 'Student ID' }
 ];
 
-/** rate: units of this currency for 1 GHS. chg: change today, percent. */
+/**
+ * rate: units of this currency for 1 GHS. These are the bundled fallback,
+ * used until live rates arrive (see data/rates.js) or when they cannot.
+ */
 export const CURRENCIES = [
-  { code: 'GHS', flag: '🇬🇭', name: 'Ghanaian Cedi', rate: 1, sym: 'GHS ', chg: 0 },
-  { code: 'USD', flag: '🇺🇸', name: 'US Dollar', rate: 0.0835, sym: '$', chg: 0.12 },
-  { code: 'GBP', flag: '🇬🇧', name: 'British Pound', rate: 0.0658, sym: '£', chg: -0.05 },
-  { code: 'EUR', flag: '🇪🇺', name: 'Euro', rate: 0.0768, sym: '€', chg: 0.08 },
-  { code: 'NGN', flag: '🇳🇬', name: 'Nigerian Naira', rate: 126.4, sym: '₦', chg: 1.2 },
-  { code: 'CAD', flag: '🇨🇦', name: 'Canadian Dollar', rate: 0.114, sym: 'CA$', chg: -0.03 },
-  { code: 'ZAR', flag: '🇿🇦', name: 'South African Rand', rate: 1.52, sym: 'R', chg: 0.21 }
+  { code: 'GHS', flag: '🇬🇭', name: 'Ghanaian Cedi', rate: 1, sym: 'GHS ' },
+  { code: 'USD', flag: '🇺🇸', name: 'US Dollar', rate: 0.0835, sym: '$' },
+  { code: 'GBP', flag: '🇬🇧', name: 'British Pound', rate: 0.0658, sym: '£' },
+  { code: 'EUR', flag: '🇪🇺', name: 'Euro', rate: 0.0768, sym: '€' },
+  { code: 'NGN', flag: '🇳🇬', name: 'Nigerian Naira', rate: 126.4, sym: '₦' },
+  { code: 'CAD', flag: '🇨🇦', name: 'Canadian Dollar', rate: 0.114, sym: 'CA$' },
+  { code: 'ZAR', flag: '🇿🇦', name: 'South African Rand', rate: 1.52, sym: 'R' }
 ];
 
 /** The rate cards on the forex screen show these, in this order. */
